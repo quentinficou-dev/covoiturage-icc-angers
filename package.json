@@ -1,0 +1,23 @@
+{
+  "name": "covoiturage-fraternel-icc-angers",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Plateforme de covoiturage fraternel ICC Angers avec base libSQL/Turso",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate:turso": "node scripts/migrate-local-to-turso.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "bcryptjs": "^2.4.3",
+    "@libsql/client": "^0.15.15"
+  }
+}

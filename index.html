@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b46">
+  <meta name="description" content="Plateforme de mise en relation solidaire pour le covoiturage fraternel d'ICC Angers.">
+  <title>Covoiturage fraternel — ICC Angers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#accueil" aria-label="Covoiturage fraternel ICC Angers, accueil">
+        <img class="brand-logo" src="assets/icc-angers-logo.webp" alt="Logo ICC Angers">
+        <span class="brand-copy"><strong>ICC ANGERS</strong><small>Covoiturage fraternel</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Ouvrir le menu">☰</button>
+      <nav id="mainNav" class="main-nav" aria-label="Navigation principale">
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#trajets">Trajets</a>
+        <a href="#inscription">Participer</a>
+        <a href="#charte">Engagements</a>
+      </nav>
+      <a class="header-cta" href="/connexion.html">Mon espace <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Solidarité · Fraternité · Mobilité</p>
+          <h1>Ensemble,<br><em>faisons route</em><br>vers l’église.</h1>
+          <p class="hero-text">Un trajet partagé, un lien qui se crée. Retrouvez des frères et sœurs près de chez vous pour rejoindre les cultes et les activités d’ICC Angers.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#trajets">Trouver un trajet <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#inscription">Devenir conducteur</a>
+          </div>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">♡</span><span>Une initiative volontaire, fraternelle et non commerciale.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration stylisée d'un trajet partagé vers l'église">
+          <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
+          <div class="visual-card card-top"><span class="mini-icon">✦</span><span><b>Un même objectif</b><small>Se retrouver et partager</small></span></div>
+          <div class="route-art">
+            <div class="route-line"></div>
+            <span class="route-pin pin-start">⌂</span><span class="route-pin pin-end">✚</span>
+            <div class="car"><span class="car-window"></span><span class="wheel wheel-a"></span><span class="wheel wheel-b"></span></div>
+            <span class="route-label label-start">Près de chez vous</span><span class="route-label label-end">ICC Angers</span>
+          </div>
+          <div class="visual-card card-bottom"><span class="people-icon">◎</span><span><b>La force du collectif</b><small>Chaque place compte</small></span></div>
+          <span class="spark spark-a">✧</span><span class="spark spark-b">✦</span>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>UN SERVICE DE PROXIMITÉ</span><span class="hero-bottom-line"></span><span>ICC ANGERS</span></div>
+    </section>
+
+    <section class="stats-strip" aria-label="Principes du service">
+      <div class="container stats-grid">
+        <div><strong>100%</strong><span>Volontaire</span></div><div><strong>0</strong><span>Objectif lucratif</span></div><div><strong>1</strong><span>Communauté</span></div><div class="stats-message">« Considérons aussi les intérêts des autres. » <small>Philippiens 2:4</small></div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="fonctionnement">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow eyebrow-dark">Simple et fraternel</p><h2>Comment ça <em>marche ?</em></h2></div><p>Une organisation légère pour faciliter les déplacements, dans le respect des disponibilités de chacun.</p></div>
+        <div class="steps-grid">
+          <article class="step-card"><span class="step-number">01</span><div class="step-icon">♧</div><h3>Inscrivez-vous</h3><p>Indiquez si vous proposez des places ou si vous recherchez un trajet, votre quartier et vos disponibilités.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-icon">⌖</div><h3>Rapprochez-vous</h3><p>Le comité de coordination met en relation conducteurs et passagers selon les zones et les horaires.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Partagez le trajet</h3><p>Confirmez les modalités directement, respectez l’heure convenue et profitez du trajet en toute courtoisie.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section rides-section" id="trajets">
+      <div class="container">
+        <div class="section-heading rides-heading"><div><p class="eyebrow eyebrow-dark">La communauté en mouvement</p><h2>Les trajets <em>à organiser</em></h2></div><p>Consultez les propositions et demandes publiées après validation par le comité de coordination.</p></div>
+        <div class="ride-toolbar"><div class="filter-tabs" role="group" aria-label="Filtrer les trajets"><button class="filter-button active" data-filter="all" aria-pressed="true">Tous</button><button class="filter-button" data-filter="driver" aria-pressed="false">Places proposées</button><button class="filter-button" data-filter="passenger" aria-pressed="false">Trajets recherchés</button></div><label class="search-box"><span class="sr-only">Rechercher par quartier</span><span aria-hidden="true">⌕</span><input id="rideSearch" type="search" placeholder="Rechercher un quartier…"></label></div>
+        <div id="rideList" class="ride-list" aria-live="polite" aria-busy="false"></div>
+        <p class="demo-disclaimer">Seules les inscriptions validées par le comité sont affichées. Les coordonnées personnelles ne sont jamais publiques.</p>
+      </div>
+    </section>
+
+    <section class="join-section" id="inscription">
+      <div class="container join-grid">
+        <div class="join-copy"><p class="eyebrow">Prenez part à l’initiative</p><h2>Un siège libre ?<br><em>Une place à trouver ?</em></h2><p>Conducteur ou passager, votre participation peut faciliter la venue d’un frère ou d’une sœur au culte. Remplissez le formulaire : votre inscription sera enregistrée et transmise au comité pour validation.</p><div class="join-assurance"><span>✓</span><p><b>Vos informations restent confidentielles.</b><br>Vos coordonnées sont enregistrées de manière sécurisée et accessibles uniquement aux personnes habilitées du comité.</p></div></div>
+        <form class="signup-form" id="signupForm" novalidate>
+          <div class="form-heading"><span class="form-step">INSCRIPTION</span><h3>Participer au covoiturage</h3><p>Les champs marqués d’un astérisque sont obligatoires.</p></div>
+          <fieldset><legend>Votre participation</legend><div class="choice-grid"><label class="choice-card"><input type="radio" name="role" value="driver" required><span class="choice-symbol">🚗</span><span><b>Conducteur</b><small>Je propose des places</small></span></label><label class="choice-card"><input type="radio" name="role" value="passenger"><span class="choice-symbol">🙋</span><span><b>Passager</b><small>Je cherche un trajet</small></span></label></div><small class="field-error" data-error="role"></small></fieldset>
+          <div class="form-row"><label>Nom et prénom *<input name="name" autocomplete="name" required maxlength="80" placeholder="Votre nom complet"><small class="field-error" data-error="name"></small></label><label>Téléphone *<input name="phone" type="tel" autocomplete="tel" required inputmode="tel" placeholder="06 00 00 00 00"><small class="field-error" data-error="phone"></small></label></div>
+          <div class="form-row"><label>Quartier de résidence *<input name="area" required maxlength="80" placeholder="Ex. : Belle-Beille"><small class="field-error" data-error="area"></small></label><label>Disponibilité *<select name="availability" required><option value="">Sélectionner</option><option>Culte du dimanche</option><option>Réunion en semaine</option><option>Activités ponctuelles</option><option>À convenir</option></select><small class="field-error" data-error="availability"></small></label></div>
+          <div class="driver-fields" id="driverFields" hidden><label>Nombre de places disponibles *<select name="seats"><option value="">Sélectionner</option><option value="1">1 place</option><option value="2">2 places</option><option value="3">3 places</option><option value="4">4 places ou plus</option></select><small class="field-error" data-error="seats"></small></label></div>
+          <label class="check-row"><input type="checkbox" name="rules" required><span>J’ai lu les <a href="#charte">règles de fonctionnement et de précaution</a> et je souhaite participer librement. *</span></label><small class="field-error" data-error="rules"></small>
+          <button class="button button-primary submit-button" type="submit">Envoyer mon inscription <span aria-hidden="true">→</span></button>
+          <p class="form-privacy">Vos coordonnées servent uniquement à organiser le covoiturage. Consultez la politique de confidentialité auprès du comité avant toute inscription réelle.</p>
+          <div class="form-result" id="formResult" role="status" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section charter-section" id="charte">
+      <div class="container charter-grid"><div><p class="eyebrow eyebrow-dark">Un cadre de confiance</p><h2>La fraternité<br>va avec la <em>responsabilité.</em></h2><p class="charter-intro">Le covoiturage repose sur la liberté de chacun, la courtoisie et la prudence. Avant chaque trajet, conducteurs et passagers conviennent directement des modalités.</p><a class="text-link" href="#inscription">Je souhaite participer <span>→</span></a></div>
+        <div class="charter-list"><article><span>01</span><div><h3>Volontariat et respect</h3><p>Personne n’est obligé de participer. Respect mutuel, ponctualité et échanges courtois sont attendus.</p></div></article><article><span>02</span><div><h3>Sécurité routière</h3><p>Le conducteur vérifie que son permis est valide, que le véhicule est en bon état et que l’assurance est à jour.</p></div></article><article><span>03</span><div><h3>Cadre des déplacements</h3><p>Les trajets sont liés aux cultes, réunions et activités de l’église. Les détours importants ne sont pas imposés.</p></div></article><article><span>04</span><div><h3>Confidentialité</h3><p>Les coordonnées et lieux d’habitation partagés doivent rester confidentiels et être utilisés uniquement pour organiser le trajet.</p></div></article><article><span>05</span><div><h3>Contribution facultative</h3><p>Une participation aux frais de carburant peut être proposée, mais elle reste optionnelle. Le dispositif n’a pas de but commercial.</p></div></article></div>
+      </div>
+      <div class="container caution-box"><span class="caution-icon">i</span><p><b>À retenir :</b> cette plateforme facilite la mise en relation mais ne constitue pas un service de transport. Les trajets doivent être confirmés entre les personnes concernées. Les conducteurs doivent disposer d’un permis valide, d’un véhicule en bon état et d’une assurance à jour. Le cadre juridique, les assurances et les modalités de gestion des données doivent être validés par les responsables avant toute ouverture au public.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="#accueil"><img class="brand-logo" src="assets/icc-angers-logo.webp" alt="Logo ICC Angers"><span class="brand-copy"><strong>ICC ANGERS</strong><small>Covoiturage fraternel</small></span></a><p>Unis dans la foi, solidaires sur la route.</p><a href="#accueil" class="back-top">Retour en haut ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> ICC Angers · Projet de covoiturage fraternel</span><span>Conçu avec attention pour tous les utilisateurs.</span></div></footer>
+</body>
+</html>

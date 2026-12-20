@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "api/**/*.js": {
+      "regions": ["cdg1"]
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api" }
+  ]
+}
