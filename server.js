@@ -9,8 +9,11 @@ require('dotenv').config();
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
+const localDatabasePath = process.env.VERCEL
+  ? path.join('/tmp', 'covoiturage.sqlite')
+  : path.join(__dirname, 'data', 'covoiturage.sqlite');
 const db = createClient({
-  url: process.env.TURSO_DATABASE_URL || `file:${path.join(__dirname, 'data', 'covoiturage.sqlite')}`,
+  url: process.env.TURSO_DATABASE_URL || `file:${localDatabasePath}`,
   authToken: process.env.TURSO_AUTH_TOKEN || undefined,
 });
 
