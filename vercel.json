@@ -9,10 +9,5 @@
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/index.js" },
     { "src": "/(.*)", "dest": "/$1" }
-  ],
-  "functions": {
-    "api/**/*.js": {
-      "regions": ["cdg1"]
-    }
-  }
+  ]
 }
