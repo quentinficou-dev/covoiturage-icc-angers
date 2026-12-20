@@ -5,8 +5,8 @@
   "description": "Plateforme de covoiturage fraternel ICC Angers avec base libSQL/Turso",
   "main": "api/index.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node lib/server.js",
+    "dev": "node --watch lib/server.js",
     "migrate:turso": "node scripts/migrate-local-to-turso.js"
   },
   "engines": {
