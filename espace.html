@@ -16,11 +16,12 @@
         <div class="header-inner"><a class="brand" href="/"><img class="brand-logo" src="assets/icc-angers-logo.webp"
                     alt="Logo ICC Angers"><span class="brand-copy"><small>Mon espace
                         covoiturage</small></span></a>
-            <div class="account-header"><span id="welcomeName"></span><button id="logoutButton"
+            <div class="account-header" id="accountHeader" hidden><span id="welcomeName"></span><button id="logoutButton"
                     class="button button-ghost" type="button">Déconnexion</button></div>
         </div>
     </header>
-    <main id="contenu" class="account-wrap wide">
+    <main id="sessionStatus" class="account-wrap" role="status" aria-live="polite">Vérification de votre session…</main>
+    <main id="contenu" class="account-wrap wide" hidden aria-busy="true">
         <div class="dashboard-heading">
             <div>
                 <p class="eyebrow eyebrow-dark">Espace personnel</p>
