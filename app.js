@@ -76,9 +76,15 @@ form.addEventListener('submit',event=>{
   const checks={role:role?'':'Choisissez votre type de participation.',name:String(data.get('name')||'').trim()?'':'Veuillez saisir votre nom et prénom.',phone:/^[+()\d .-]{8,20}$/.test(String(data.get('phone')||'').trim())?'':'Saisissez un numéro de téléphone valide.',area:String(data.get('area')||'').trim()?'':'Indiquez votre quartier.',availability:data.get('availability')?'':'Choisissez une disponibilité.',seats:role!=='driver'||data.get('seats')?'':'Indiquez le nombre de places disponibles.',rules:data.get('rules')?'':'Vous devez accepter les règles pour continuer.'};
   Object.entries(checks).forEach(([name,message])=>{showError(name,message);if(message)valid=false;});
   if(!valid){const first=form.querySelector('[aria-invalid="true"]')||form.querySelector('[data-error="role"]');if(first&&first.focus)first.focus();return;}
-  const roleText=role==='driver'?'conducteur':'passager';
-  result.innerHTML=`<strong>Votre inscription est prête à être transmise.</strong><br>Profil : ${roleText}. Cette maquette ne transmet aucune donnée au comité et ne sauvegarde pas votre formulaire. Pour une inscription réelle, contactez le comité de coordination par le canal officiel de l’église.`;
-  result.hidden=false;result.focus();
+  const button=form.querySelector('button[type="submit"]');
+  const payload={role,name:String(data.get('name')).trim(),phone:String(data.get('phone')).trim(),area:String(data.get('area')).trim(),availability:data.get('availability'),seats:role==='driver'?Number(data.get('seats')):null,rules:data.get('rules')==='on'};
+  button.disabled=true;
+  result.hidden=true;
+  fetch('/api/registrations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(async response=>{const body=await response.json();if(!response.ok)throw new Error(body.error||'Impossible d’enregistrer votre inscription.');return body;})
+    .then(body=>{result.textContent=body.message;result.hidden=false;result.focus();form.reset();driverFields.hidden=true;seatsInput.required=false;Object.keys(checks).forEach(name=>showError(name,''));})
+    .catch(error=>{console.error('Échec de l’envoi de l’inscription :',error);result.textContent=error instanceof TypeError?'Impossible de contacter le serveur. Vérifiez votre connexion puis réessayez.':error.message;result.hidden=false;result.focus();})
+    .finally(()=>{button.disabled=false;});
 });
-form.querySelectorAll('input,select').forEach(field=>field.addEventListener('input',()=>{if(field.name)showError(field.name,'');}));
+form.querySelectorAll('input,select').forEach(field=>['input','change'].forEach(eventName=>field.addEventListener(eventName,()=>{if(field.name)showError(field.name,'');})));
 document.querySelector('#year').textContent=new Date().getFullYear();
