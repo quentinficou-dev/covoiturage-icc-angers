@@ -1,31 +1,61 @@
-const sampleRides = [
-  {type:'driver', area:'Belle-Beille', day:'Dimanche', time:'09:15', detail:'2 places disponibles', note:'Départ à proximité du campus'},
-  {type:'passenger', area:'Monplaisir', day:'Dimanche', time:'À convenir', detail:'1 personne', note:'Recherche un trajet pour le culte'},
-  {type:'driver', area:'Lac de Maine', day:'Dimanche', time:'09:30', detail:'3 places disponibles', note:'Point de rendez-vous à définir'},
-  {type:'passenger', area:'Saint-Serge', day:'Réunion', time:'18:30', detail:'1 personne', note:'Disponible en semaine'},
-  {type:'driver', area:'La Roseraie', day:'Dimanche', time:'09:00', detail:'1 place disponible', note:'Trajet direct vers l’église'}
-];
-let activeFilter = 'all';
 const rideList = document.querySelector('#rideList');
 const rideSearch = document.querySelector('#rideSearch');
+const rideStatus = document.querySelector('#rideStatus');
+let publishedRides = [];
+let hasLoadedRides = false;
+let ridesRequest = null;
 function renderRides(){
   const query = rideSearch.value.trim().toLocaleLowerCase('fr');
-  const rides = sampleRides.filter(ride => (activeFilter === 'all' || ride.type === activeFilter) && ride.area.toLocaleLowerCase('fr').includes(query));
+  const rides = publishedRides.filter(ride => ride.area.toLocaleLowerCase('fr').includes(query));
   rideList.innerHTML = '';
-  if(!rides.length){rideList.innerHTML='<div class="empty-state">Aucun trajet de démonstration ne correspond à votre recherche.</div>';return;}
+  if(!rides.length){
+    rideList.innerHTML=`<div class="empty-state">${query?'Aucun trajet ne correspond à votre recherche.':"Nous n'avons trouvé aucun trajet disponible pour le moment. Nous vous invitons à réessayer un peu plus tard."}</div>`;
+    return;
+  }
   rides.forEach(ride=>{
     const card=document.createElement('article');card.className='ride-card';
-    const tag=ride.type==='driver'?'Places proposées':'Trajet recherché';
-    card.innerHTML=`<div class="ride-card-top"><span class="ride-tag ${ride.type==='passenger'?'passenger':''}">${tag}</span><span class="ride-day">${ride.day}</span></div><h3>${ride.area}</h3><p>${ride.note}</p><div class="ride-detail"><span><b>${ride.time}</b></span><span>${ride.detail}</span></div>`;
+    const top=document.createElement('div');top.className='ride-card-top';
+    const tag=document.createElement('span');tag.className='ride-tag';tag.textContent='Places proposées';
+    const occasion=document.createElement('span');occasion.className='ride-day';occasion.textContent=ride.availability;
+    top.append(tag,occasion);
+    const area=document.createElement('h3');area.textContent=ride.area;
+    const destination=document.createElement('p');destination.textContent=`Destination : ${ride.destination}`;
+    const detail=document.createElement('div');detail.className='ride-detail';
+    const departure=document.createElement('span');const time=document.createElement('b');time.textContent=ride.departureTime||'Horaire à convenir';departure.append(time);
+    const seats=document.createElement('span');const count=Number(ride.seatsAvailable);seats.textContent=`${count} place${count===1?'':'s'} disponible${count===1?'':'s'}`;
+    detail.append(departure,seats);
+    card.append(top,area,destination,detail);
     rideList.appendChild(card);
   });
 }
-document.querySelectorAll('.filter-button').forEach(button=>button.addEventListener('click',()=>{
-  activeFilter=button.dataset.filter;
-  document.querySelectorAll('.filter-button').forEach(item=>{const selected=item===button;item.classList.toggle('active',selected);item.setAttribute('aria-pressed',String(selected));});
-  renderRides();
-}));
+async function loadRides(){
+  if(ridesRequest)return ridesRequest;
+  ridesRequest=(async()=>{
+    rideList.setAttribute('aria-busy','true');
+    try{
+      const response=await fetch('/api/rides',{cache:'no-store'});
+      if(!response.ok)throw new Error(`Erreur ${response.status}`);
+      const data=await response.json();
+      if(!Array.isArray(data.rides))throw new Error('Réponse invalide du serveur.');
+      publishedRides=data.rides;
+      hasLoadedRides=true;
+      renderRides();
+      rideStatus.textContent='';
+    }catch(error){
+      console.error('Impossible de charger les trajets :',error);
+      if(!hasLoadedRides)rideList.innerHTML='<div class="empty-state">Impossible de charger les trajets pour le moment. Veuillez réessayer plus tard.</div>';
+      rideStatus.textContent='La liste des trajets n’a pas pu être actualisée. Nouvelle tentative automatique en cours.';
+    }finally{
+      rideList.setAttribute('aria-busy','false');
+      ridesRequest=null;
+    }
+  })();
+  return ridesRequest;
+}
 rideSearch.addEventListener('input',renderRides);
+loadRides();
+window.setInterval(()=>{if(document.visibilityState==='visible')loadRides();},15000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadRides();});
 
 const menuToggle=document.querySelector('#menuToggle');
 const mainNav=document.querySelector('#mainNav');
@@ -52,4 +82,3 @@ form.addEventListener('submit',event=>{
 });
 form.querySelectorAll('input,select').forEach(field=>field.addEventListener('input',()=>{if(field.name)showError(field.name,'');}));
 document.querySelector('#year').textContent=new Date().getFullYear();
-renderRides();

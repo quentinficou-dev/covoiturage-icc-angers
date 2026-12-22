@@ -80,10 +80,11 @@
 
     <section class="section rides-section" id="trajets">
       <div class="container">
-        <div class="section-heading rides-heading"><div><p class="eyebrow eyebrow-dark">La communauté en mouvement</p><h2>Les trajets <em>à organiser</em></h2></div><p>Consultez les propositions et demandes publiées après validation par le comité de coordination.</p></div>
-        <div class="ride-toolbar"><div class="filter-tabs" role="group" aria-label="Filtrer les trajets"><button class="filter-button active" data-filter="all" aria-pressed="true">Tous</button><button class="filter-button" data-filter="driver" aria-pressed="false">Places proposées</button><button class="filter-button" data-filter="passenger" aria-pressed="false">Trajets recherchés</button></div><label class="search-box"><span class="sr-only">Rechercher par quartier</span><span aria-hidden="true">⌕</span><input id="rideSearch" type="search" placeholder="Rechercher un quartier…"></label></div>
-        <div id="rideList" class="ride-list" aria-live="polite" aria-busy="false"></div>
-        <p class="demo-disclaimer">Seules les inscriptions validées par le comité sont affichées. Les coordonnées personnelles ne sont jamais publiques.</p>
+        <div class="section-heading rides-heading"><div><p class="eyebrow eyebrow-dark">La communauté en mouvement</p><h2>Les trajets <em>à organiser</em></h2></div><p>Les propositions des conducteurs sont publiées ici et la liste s’actualise automatiquement.</p></div>
+        <div class="ride-toolbar"><label class="search-box"><span class="sr-only">Rechercher par quartier</span><span aria-hidden="true">⌕</span><input id="rideSearch" type="search" placeholder="Rechercher un quartier…"></label></div>
+        <p id="rideStatus" role="status" aria-live="polite">Chargement des trajets…</p>
+        <div id="rideList" class="ride-list" aria-live="polite" aria-busy="true"></div>
+        <p class="demo-disclaimer">Seuls les trajets encore ouverts sont affichés. Les coordonnées personnelles ne sont jamais publiques.</p>
       </div>
     </section>
 
