@@ -20,6 +20,17 @@
   content: "";
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header-connection-status {
+  margin-left: 0;
+}
+
 .driver-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -50,5 +61,11 @@
   .signup-form.is-connected #signupNameField,
   .driver-fields.is-connected #signupSeatsField {
     grid-column: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .header-connection-status {
+    display: none;
   }
 }

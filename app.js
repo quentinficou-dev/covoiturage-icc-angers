@@ -73,7 +73,7 @@ const emailInput=document.querySelector('input[name="email"]');
 const passwordField=document.querySelector('#signupPasswordField');
 const submitButton=form.querySelector('button[type="submit"]');
 const accountNotice=document.querySelector('#driverAccountNotice');
-const connectionStatus=document.querySelector('#signupConnectionStatus');
+const connectionStatus=document.querySelector('#headerConnectionStatus');
 let signedInUser=null;
 submitButton.disabled=true;
 function showError(name,message){const field=form.elements[name];const error=form.querySelector(`[data-error="${name}"]`);if(field&&field.setAttribute)field.setAttribute('aria-invalid',message?'true':'false');if(error)error.textContent=message;}
