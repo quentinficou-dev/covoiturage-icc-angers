@@ -81,6 +81,11 @@
             <h2>Mes demandes de place</h2>
             <div id="myBookings" class="dashboard-list"></div>
         </section>
+        <section id="myPassengerRequestsPanel" class="dashboard-panel dashboard-panel-bookings">
+            <h2>Mon inscription passager</h2>
+            <p class="muted">Consultez et gérez les demandes passager rattachées à votre compte.</p>
+            <div id="myPassengerRequests" class="dashboard-list" aria-live="polite"></div>
+        </section>
         <section id="adminSection" class="dashboard-panel dashboard-panel-admin" hidden>
             <h2>Administration des comptes</h2>
             <p class="muted">Attribuez le profil conducteur aux membres autorisés et désactivez les comptes qui ne
@@ -90,7 +95,9 @@
             <div class="admin-filters"><button type="button" data-reg-status="pending" aria-pressed="true">En attente</button><button
                     type="button" data-reg-status="approved" aria-pressed="false">Validées</button><button type="button"
                     data-reg-status="rejected" aria-pressed="false">Refusées</button><button type="button"
-                    data-reg-status="archived" aria-pressed="false">Archivées</button></div>
+                    data-reg-status="archived" aria-pressed="false">Archivées</button><button type="button"
+                    data-reg-status="cancelled" aria-pressed="false">Annulées</button><button type="button"
+                    data-reg-status="expired" aria-pressed="false">Expirées</button></div>
             <div id="registrationsList" class="dashboard-list"></div>
             <h2>Trajets annulés</h2>
             <p class="muted">Les motifs d’annulation sont privés et visibles uniquement par l’administrateur et le conducteur concerné.</p>
@@ -108,6 +115,28 @@
             <div class="ride-form-actions">
                 <button class="button button-ghost" type="button" id="dismissRideCancellation">Retour</button>
                 <button class="button button-primary" type="submit">Confirmer l’annulation</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="editPassengerRequestDialog" class="cancel-dialog">
+        <form id="editPassengerRequestForm" class="account-form">
+            <h2>Modifier ma demande passager</h2>
+            <label for="passengerRequestName">Nom et prénom<input id="passengerRequestName" name="name" minlength="2" maxlength="80" required></label>
+            <label for="passengerRequestPhone">Téléphone<input id="passengerRequestPhone" name="phone" type="tel" pattern="[+()0-9 .-]{8,20}" required></label>
+            <label for="passengerRequestArea">Quartier<input id="passengerRequestArea" name="area" maxlength="80" required></label>
+            <label for="passengerRequestAvailability">Disponibilité<select id="passengerRequestAvailability" name="availability" required>
+                <option>Culte du dimanche</option>
+                <option>Réunion en semaine</option>
+                <option>Atmosphère de prière - Adoration</option>
+                <option>Prière des STAR</option>
+                <option>Atmosphère de prière - Adoration et Prière des STAR</option>
+                <option>À convenir</option>
+            </select></label>
+            <p class="muted">La modification annulera toute prise en charge conducteur existante.</p>
+            <p id="editPassengerRequestMessage" class="account-message" role="status" aria-live="polite"></p>
+            <div class="ride-form-actions">
+                <button class="button button-ghost" type="button" id="dismissPassengerRequestEdit">Retour</button>
+                <button class="button button-primary" type="submit">Enregistrer</button>
             </div>
         </form>
     </dialog>

@@ -44,6 +44,8 @@ Les comptes créés depuis la page de connexion reçoivent le profil `member`. U
 - Les coordonnées des passagers ne sont affichées qu’au conducteur dans l’espace authentifié, pour traiter les demandes.
 - Les motifs d’annulation ne sont exposés qu’au conducteur concerné et aux administrateurs.
 - Les demandes de place actives (en attente ou acceptées) occupent une place jusqu’à leur annulation par le passager ou l’annulation du trajet.
+- Les demandes d’inscription passager expirent après sept jours ; elles ne sont alors plus proposées aux conducteurs et ne consomment plus de place.
+- Les demandes de place en attente ou acceptées datant d’avant le lundi de la semaine en cours (heure de Paris) sont annulées au premier appel à l’API après ce changement de semaine. Les passagers doivent réserver à nouveau ; les trajets restent ouverts.
 
 Avant une mise en production : activer HTTPS, `NODE_ENV=production`, définir un mot de passe administrateur fort, organiser les sauvegardes chiffrées de SQLite, définir une durée de conservation/suppression des données et vérifier les obligations RGPD et d’assurance avec les responsables compétents. Ajouter une protection CSRF adaptée si l’API est exposée à d’autres origines ou si la politique de cookies évolue. L’application est destinée à être servie depuis une seule origine.
 

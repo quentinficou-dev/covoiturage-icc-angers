@@ -86,6 +86,13 @@ function updateRoleFields(){
   if(!isDriver){seatsInput.value='';passwordInput.value='';showError('password','');}
 }
 roleInputs.forEach(input=>input.addEventListener('change',updateRoleFields));
+if(new URLSearchParams(location.search).get('demandeConducteur')==='1'){
+  const driverOption=form.querySelector('input[name="role"][value="driver"]');
+  driverOption.checked=true;
+  updateRoleFields();
+  result.textContent='Votre compte est créé. Complétez et envoyez cette demande conducteur ; le profil sera activé après validation du comité.';
+  result.hidden=false;
+}
 fetch('/api/auth/me',{cache:'no-store'})
   .then(async response=>{
     if(response.status===401)return null;

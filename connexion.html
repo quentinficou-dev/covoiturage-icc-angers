@@ -37,7 +37,11 @@
                 <form id="registerForm" class="account-form"><label for="regName">Nom et prénom<input id="regName"
                             name="name" autocomplete="name" minlength="2" maxlength="80" required></label><label
                         for="regEmail">Adresse e-mail<input id="regEmail" name="email" type="email" autocomplete="email"
-                            required></label><label for="regPhone">Téléphone<input id="regPhone" name="phone" type="tel"
+                            required></label><label for="regProfile">Profil<select id="regProfile" name="profile" required>
+                            <option value="">Choisir un profil</option>
+                            <option value="driver">Conducteur</option>
+                            <option value="passenger">Passager</option>
+                        </select></label><label for="regPhone">Téléphone<input id="regPhone" name="phone" type="tel"
                             autocomplete="tel" pattern="[+()0-9 .-]{8,20}" required></label><label for="regPassword">Mot
                         de passe <small>(10 caractères minimum)</small><input id="regPassword" name="password"
                             type="password" autocomplete="new-password" minlength="10" required></label><label
