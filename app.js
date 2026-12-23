@@ -65,26 +65,64 @@ mainNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{m
 const roleInputs=[...document.querySelectorAll('input[name="role"]')];
 const driverFields=document.querySelector('#driverFields');
 const seatsInput=document.querySelector('select[name="seats"]');
-roleInputs.forEach(input=>input.addEventListener('change',()=>{const isDriver=input.value==='driver'&&input.checked;driverFields.hidden=!isDriver;seatsInput.required=isDriver;if(!isDriver)seatsInput.value='';}));
+const passwordInput=document.querySelector('input[name="password"]');
 const form=document.querySelector('#signupForm');
 const result=document.querySelector('#formResult');
+const emailField=document.querySelector('#signupEmailField');
+const emailInput=document.querySelector('input[name="email"]');
+const passwordField=document.querySelector('#signupPasswordField');
+const submitButton=form.querySelector('button[type="submit"]');
+const accountNotice=document.querySelector('#driverAccountNotice');
+let signedInUser=null;
+submitButton.disabled=true;
 function showError(name,message){const field=form.elements[name];const error=form.querySelector(`[data-error="${name}"]`);if(field&&field.setAttribute)field.setAttribute('aria-invalid',message?'true':'false');if(error)error.textContent=message;}
+function updateRoleFields(){
+  const isDriver=form.querySelector('input[name="role"]:checked')?.value==='driver';
+  driverFields.hidden=!isDriver;
+  seatsInput.required=isDriver;
+  passwordField.hidden=!isDriver||Boolean(signedInUser);
+  passwordInput.required=isDriver&&!signedInUser;
+  if(!isDriver){seatsInput.value='';passwordInput.value='';showError('password','');}
+}
+roleInputs.forEach(input=>input.addEventListener('change',updateRoleFields));
+fetch('/api/auth/me',{cache:'no-store'})
+  .then(async response=>{
+    if(response.status===401)return null;
+    if(!response.ok)throw new Error('Impossible de vérifier votre connexion.');
+    return (await response.json()).user;
+  })
+  .then(user=>{
+    signedInUser=user;
+    emailField.hidden=Boolean(user);
+    emailInput.required=!user;
+    if(user)emailInput.value=user.email;
+    accountNotice.textContent=user?'Votre demande sera reliée à votre compte. Le rôle conducteur sera attribué après validation du comité.':'Votre compte conducteur sera créé et activé après validation de votre inscription par le comité.';
+    updateRoleFields();
+    submitButton.disabled=false;
+  })
+  .catch(error=>{
+    console.error('Échec de la vérification de session :',error);
+    result.textContent=error.message;
+    result.hidden=false;
+    submitButton.disabled=true;
+  });
 form.addEventListener('submit',event=>{
   event.preventDefault();
   const data=new FormData(form);let valid=true;
   const role=data.get('role');
-  const checks={role:role?'':'Choisissez votre type de participation.',name:String(data.get('name')||'').trim()?'':'Veuillez saisir votre nom et prénom.',phone:/^[+()\d .-]{8,20}$/.test(String(data.get('phone')||'').trim())?'':'Saisissez un numéro de téléphone valide.',area:String(data.get('area')||'').trim()?'':'Indiquez votre quartier.',availability:data.get('availability')?'':'Choisissez une disponibilité.',seats:role!=='driver'||data.get('seats')?'':'Indiquez le nombre de places disponibles.',rules:data.get('rules')?'':'Vous devez accepter les règles pour continuer.'};
+  const email=signedInUser?signedInUser.email:String(data.get('email')||'').trim();
+  const password=String(data.get('password')||'');
+  const checks={role:role?'':'Choisissez votre type de participation.',name:String(data.get('name')||'').trim()?'':'Veuillez saisir votre nom et prénom.',email:signedInUser||(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=190)?'':'Saisissez une adresse e-mail valide.',phone:/^[+()\d .-]{8,20}$/.test(String(data.get('phone')||'').trim())?'':'Saisissez un numéro de téléphone valide.',area:String(data.get('area')||'').trim()?'':'Indiquez votre quartier.',availability:data.get('availability')?'':'Choisissez une disponibilité.',seats:role!=='driver'||data.get('seats')?'':'Indiquez le nombre de places disponibles.',password:role!=='driver'||signedInUser||(password.length>=10&&password.length<=100)?'':'Le mot de passe doit contenir entre 10 et 100 caractères.',rules:data.get('rules')?'':'Vous devez accepter les règles pour continuer.'};
   Object.entries(checks).forEach(([name,message])=>{showError(name,message);if(message)valid=false;});
   if(!valid){const first=form.querySelector('[aria-invalid="true"]')||form.querySelector('[data-error="role"]');if(first&&first.focus)first.focus();return;}
-  const button=form.querySelector('button[type="submit"]');
-  const payload={role,name:String(data.get('name')).trim(),phone:String(data.get('phone')).trim(),area:String(data.get('area')).trim(),availability:data.get('availability'),seats:role==='driver'?Number(data.get('seats')):null,rules:data.get('rules')==='on'};
-  button.disabled=true;
+  const payload={role,name:String(data.get('name')).trim(),email,phone:String(data.get('phone')).trim(),area:String(data.get('area')).trim(),availability:data.get('availability'),seats:role==='driver'?Number(data.get('seats')):null,password:role==='driver'&&!signedInUser?password:undefined,rules:data.get('rules')==='on'};
+  submitButton.disabled=true;
   result.hidden=true;
   fetch('/api/registrations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
     .then(async response=>{const body=await response.json();if(!response.ok)throw new Error(body.error||'Impossible d’enregistrer votre inscription.');return body;})
-    .then(body=>{result.textContent=body.message;result.hidden=false;result.focus();form.reset();driverFields.hidden=true;seatsInput.required=false;Object.keys(checks).forEach(name=>showError(name,''));})
+    .then(body=>{result.textContent=body.message;result.hidden=false;result.focus();form.reset();if(signedInUser)emailInput.value=signedInUser.email;updateRoleFields();Object.keys(checks).forEach(name=>showError(name,''));})
     .catch(error=>{console.error('Échec de l’envoi de l’inscription :',error);result.textContent=error instanceof TypeError?'Impossible de contacter le serveur. Vérifiez votre connexion puis réessayez.':error.message;result.hidden=false;result.focus();})
-    .finally(()=>{button.disabled=false;});
+    .finally(()=>{submitButton.disabled=false;});
 });
 form.querySelectorAll('input,select').forEach(field=>['input','change'].forEach(eventName=>field.addEventListener(eventName,()=>{if(field.name)showError(field.name,'');})));
 document.querySelector('#year').textContent=new Date().getFullYear();

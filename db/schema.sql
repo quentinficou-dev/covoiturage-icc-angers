@@ -1,7 +1,8 @@
 CREATE TABLE IF NOT EXISTS registrations (
  id INTEGER PRIMARY KEY AUTOINCREMENT, public_id TEXT NOT NULL UNIQUE,
  role TEXT NOT NULL CHECK(role IN ('driver','passenger')), name TEXT NOT NULL, phone TEXT NOT NULL,
- area TEXT NOT NULL, availability TEXT NOT NULL, seats INTEGER,
+ area TEXT NOT NULL, availability TEXT NOT NULL, seats INTEGER, email TEXT, password_hash TEXT,
+ user_id INTEGER REFERENCES users(id),
  rules_accepted INTEGER NOT NULL CHECK(rules_accepted = 1),
  status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','approved','rejected','archived')),
  created_at TEXT NOT NULL DEFAULT (datetime('now')), reviewed_at TEXT,
@@ -19,10 +20,11 @@ CREATE TABLE IF NOT EXISTS sessions (
 );
 CREATE TABLE IF NOT EXISTS rides (
  id INTEGER PRIMARY KEY AUTOINCREMENT, driver_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+ registration_id INTEGER UNIQUE REFERENCES registrations(id),
  area TEXT NOT NULL, destination TEXT NOT NULL DEFAULT 'ICC Angers', availability TEXT NOT NULL,
  departure_time TEXT NOT NULL DEFAULT '', seats_total INTEGER NOT NULL CHECK(seats_total BETWEEN 1 AND 4),
  notes TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open' CHECK(status IN ('open','closed')),
- created_at TEXT NOT NULL DEFAULT (datetime('now'))
+ cancellation_reason TEXT, cancelled_at TEXT, created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE TABLE IF NOT EXISTS bookings (
  id INTEGER PRIMARY KEY AUTOINCREMENT, ride_id INTEGER NOT NULL REFERENCES rides(id) ON DELETE CASCADE,

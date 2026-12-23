@@ -30,6 +30,7 @@
         </div>
         <section id="driverSection" class="dashboard-panel" hidden>
             <h2>Proposer un trajet</h2>
+            <p class="muted">Après validation initiale de votre inscription par le comité, vous pouvez publier et modifier vos trajets directement, sans nouvelle validation.</p>
             <form id="rideForm" class="ride-form"><label>Quartier de départ<input name="area" maxlength="80" required
                         placeholder="Ex. Belle-Beille"></label><label>Destination<input name="destination"
                         maxlength="100" value="ICC Angers" required></label><label>Occasion<select name="availability"
@@ -48,8 +49,9 @@
                         <option value="4">4 places</option>
                     </select></label><label class="full-field">Précisions facultatives<textarea name="notes"
                         maxlength="300" rows="2"
-                        placeholder="Point de rendez-vous général, information utile…"></textarea></label><button
-                    class="button button-primary" type="submit">Publier le trajet</button></form>
+                        placeholder="Point de rendez-vous général, information utile…"></textarea></label><div class="ride-form-actions full-field"><button
+                    id="rideSubmitButton" class="button button-primary" type="submit">Publier le trajet</button><button
+                    id="cancelRideEdit" class="button button-ghost" type="button" hidden>Annuler la modification</button></div></form>
             <p id="rideMessage" class="account-message" role="status" aria-live="polite"></p>
         </section>
         <section class="dashboard-panel">
@@ -81,9 +83,25 @@
                     data-reg-status="rejected">Refusées</button><button type="button"
                     data-reg-status="archived">Archivées</button></div>
             <div id="registrationsList" class="dashboard-list"></div>
+            <h2>Trajets annulés</h2>
+            <p class="muted">Les motifs d’annulation sont privés et visibles uniquement par l’administrateur et le conducteur concerné.</p>
+            <div id="cancellationsList" class="dashboard-list"></div>
         </section>
         <p id="dashboardMessage" class="account-message" role="status" aria-live="polite"></p>
     </main>
+    <dialog id="cancelRideDialog" class="cancel-dialog">
+        <form id="cancelRideForm">
+            <h2>Annuler ce trajet</h2>
+            <p>Le motif sera visible uniquement par vous et l’administrateur. Les demandes de place actives seront annulées.</p>
+            <label for="cancelRideReason">Motif de l’annulation *</label>
+            <textarea id="cancelRideReason" name="reason" minlength="5" maxlength="500" rows="4" required></textarea>
+            <p id="cancelRideMessage" class="account-message" role="status" aria-live="polite"></p>
+            <div class="ride-form-actions">
+                <button class="button button-ghost" type="button" id="dismissRideCancellation">Retour</button>
+                <button class="button button-primary" type="submit">Confirmer l’annulation</button>
+            </div>
+        </form>
+    </dialog>
 </body>
 
 </html>

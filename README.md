@@ -22,18 +22,18 @@ Le premier compte administrateur est créé au démarrage si `ADMIN_EMAIL` et `A
 - Espace membre / conducteur / administration : `/espace.html`
 
 ## Profils
-- **Membre** : consulte les trajets et demande une place.
-- **Conducteur** : publie et ferme ses trajets, accepte ou refuse les demandes reçues.
+- **Membre** : consulte les trajets, réserve une place et peut la libérer tant que le trajet est ouvert.
+- **Conducteur** : après validation initiale de son inscription, publie et modifie ses trajets sans nouvelle validation, les ferme temporairement ou les annule avec un motif privé visible uniquement du conducteur et de l’administrateur ; accepte ou refuse les demandes reçues.
 - **Administrateur** : toutes les fonctions conducteur, gestion des comptes et modération des inscriptions historiques.
 
-Les nouveaux comptes sont créés avec le profil `member`. Seul un administrateur peut attribuer le profil `driver` ou `admin`. Ne jamais permettre l’auto-attribution d’un rôle privilégié.
+Les comptes créés depuis la page de connexion reçoivent le profil `member`. Une demande de conducteur devient un compte `driver` uniquement après validation par un administrateur : les visiteurs non connectés choisissent leur mot de passe lors de la demande, tandis que les utilisateurs connectés rattachent la demande à leur compte existant. Le mot de passe et l’adresse e-mail sont masqués dans le formulaire pour les utilisateurs connectés. Ne jamais permettre l’auto-attribution d’un rôle privilégié.
 
 ## Modèle de données
 - `users` : comptes et profils
 - `sessions` : sessions opaques stockées sous forme de hash
 - `rides` : propositions de trajets
 - `bookings` : demandes de places
-- `registrations` : inscriptions au formulaire initial, modérées par le comité
+- `registrations` : inscriptions publiques modérées par le comité. Pour les demandes conducteur, l’e-mail et le hash du mot de passe sont conservés jusqu’à validation ; le compte conducteur est alors créé et lié à la demande.
 
 ## Sécurité et confidentialité
 - Cookies de session `HttpOnly` et `SameSite=Strict`, `Secure` en production.
@@ -42,6 +42,8 @@ Les nouveaux comptes sont créés avec le profil `member`. Seul un administrateu
 - Limitation de débit sur l’API.
 - Coordonnées masquées dans la liste publique des trajets.
 - Les coordonnées des passagers ne sont affichées qu’au conducteur dans l’espace authentifié, pour traiter les demandes.
+- Les motifs d’annulation ne sont exposés qu’au conducteur concerné et aux administrateurs.
+- Les demandes de place actives (en attente ou acceptées) occupent une place jusqu’à leur annulation par le passager ou l’annulation du trajet.
 
 Avant une mise en production : activer HTTPS, `NODE_ENV=production`, définir un mot de passe administrateur fort, organiser les sauvegardes chiffrées de SQLite, définir une durée de conservation/suppression des données et vérifier les obligations RGPD et d’assurance avec les responsables compétents. Ajouter une protection CSRF adaptée si l’API est exposée à d’autres origines ou si la politique de cookies évolue. L’application est destinée à être servie depuis une seule origine.
 
