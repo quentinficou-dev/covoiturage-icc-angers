@@ -28,7 +28,7 @@
                 <p>Retrouvez ici vos trajets et vos demandes de covoiturage.</p>
             </div><span id="roleBadge" class="role-badge"></span>
         </div>
-        <section id="driverSection" class="dashboard-panel" hidden>
+        <section id="driverSection" class="dashboard-panel dashboard-panel-driver" hidden>
             <h2>Proposer un trajet</h2>
             <p class="muted">Après validation initiale de votre inscription par le comité, vous pouvez publier et modifier vos trajets directement, sans nouvelle validation.</p>
             <form id="rideForm" class="ride-form"><label>Quartier de départ<input name="area" maxlength="80" required
@@ -55,34 +55,34 @@
                     id="cancelRideEdit" class="button button-ghost" type="button" hidden>Annuler la modification</button></div></form>
             <p id="rideMessage" class="account-message" role="status" aria-live="polite"></p>
         </section>
-        <section class="dashboard-panel">
+        <section id="availableRidesPanel" class="dashboard-panel dashboard-panel-available">
             <h2>Trajets disponibles</h2>
             <p class="muted">Les coordonnées personnelles ne sont pas visibles ici. Envoyez une demande pour être mis en
                 relation.</p>
             <div id="publicRides" class="dashboard-list" aria-live="polite"></div>
         </section>
-        <section class="dashboard-panel">
+        <section id="myRidesPanel" class="dashboard-panel dashboard-panel-rides">
             <h2>Mes propositions de trajets</h2>
             <div id="myRides" class="dashboard-list"></div>
         </section>
-        <section class="dashboard-panel">
+        <section id="receivedBookingsPanel" class="dashboard-panel dashboard-panel-received">
             <h2>Demandes reçues</h2>
             <div id="receivedBookings" class="dashboard-list"></div>
         </section>
-        <section class="dashboard-panel">
+        <section id="myBookingsPanel" class="dashboard-panel dashboard-panel-bookings">
             <h2>Mes demandes de place</h2>
             <div id="myBookings" class="dashboard-list"></div>
         </section>
-        <section id="adminSection" class="dashboard-panel" hidden>
+        <section id="adminSection" class="dashboard-panel dashboard-panel-admin" hidden>
             <h2>Administration des comptes</h2>
             <p class="muted">Attribuez le profil conducteur aux membres autorisés et désactivez les comptes qui ne
                 doivent plus accéder au service.</p>
             <div id="usersList" class="dashboard-list"></div>
             <h2>Inscriptions à examiner</h2>
-            <div class="admin-filters"><button type="button" data-reg-status="pending">En attente</button><button
-                    type="button" data-reg-status="approved">Validées</button><button type="button"
-                    data-reg-status="rejected">Refusées</button><button type="button"
-                    data-reg-status="archived">Archivées</button></div>
+            <div class="admin-filters"><button type="button" data-reg-status="pending" aria-pressed="true">En attente</button><button
+                    type="button" data-reg-status="approved" aria-pressed="false">Validées</button><button type="button"
+                    data-reg-status="rejected" aria-pressed="false">Refusées</button><button type="button"
+                    data-reg-status="archived" aria-pressed="false">Archivées</button></div>
             <div id="registrationsList" class="dashboard-list"></div>
             <h2>Trajets annulés</h2>
             <p class="muted">Les motifs d’annulation sont privés et visibles uniquement par l’administrateur et le conducteur concerné.</p>
