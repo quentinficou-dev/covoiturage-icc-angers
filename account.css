@@ -6,7 +6,7 @@
 .dashboard-panel{position:relative;overflow:hidden;border-color:#e1e6e9;box-shadow:0 10px 28px #102b460d;transition:box-shadow .2s ease}
 .dashboard-panel:hover{box-shadow:0 13px 32px #102b4614}
 .dashboard-panel:before{position:absolute;inset:0 0 auto;height:4px;background:var(--panel-accent,var(--navy));content:""}
-.dashboard-panel h2{display:flex;align-items:center;gap:.65rem}
+.dashboard-panel h2{display:flex;align-items:center;gap:.65rem;font-family:Manrope,sans-serif;font-weight:700;letter-spacing:-.02em}
 .dashboard-panel h2:before{width:9px;height:9px;border-radius:3px;background:var(--panel-accent,var(--navy));content:""}
 .dashboard-panel-driver{--panel-accent:var(--gold);background:linear-gradient(145deg,#fff,#fbf7ee)}
 .dashboard-panel-available{--panel-accent:#557b98;background:linear-gradient(145deg,#fff,#f3f7fa)}
