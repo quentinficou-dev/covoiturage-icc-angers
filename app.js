@@ -73,6 +73,7 @@ const emailInput=document.querySelector('input[name="email"]');
 const passwordField=document.querySelector('#signupPasswordField');
 const submitButton=form.querySelector('button[type="submit"]');
 const accountNotice=document.querySelector('#driverAccountNotice');
+const connectionStatus=document.querySelector('#signupConnectionStatus');
 let signedInUser=null;
 submitButton.disabled=true;
 function showError(name,message){const field=form.elements[name];const error=form.querySelector(`[data-error="${name}"]`);if(field&&field.setAttribute)field.setAttribute('aria-invalid',message?'true':'false');if(error)error.textContent=message;}
@@ -95,7 +96,12 @@ fetch('/api/auth/me',{cache:'no-store'})
     signedInUser=user;
     emailField.hidden=Boolean(user);
     emailInput.required=!user;
-    if(user)emailInput.value=user.email;
+    if(user){
+      emailInput.value=user.email;
+      connectionStatus.hidden=false;
+      form.classList.add('is-connected');
+      driverFields.classList.add('is-connected');
+    }
     accountNotice.textContent=user?'Votre demande sera reliée à votre compte. Le rôle conducteur sera attribué après validation du comité.':'Votre compte conducteur sera créé et activé après validation de votre inscription par le comité.';
     updateRoleFields();
     submitButton.disabled=false;

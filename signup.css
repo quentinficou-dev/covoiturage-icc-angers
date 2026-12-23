@@ -1,0 +1,54 @@
+.connection-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e8f3ed;
+  color: #286342;
+  font-size: 11px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.connection-status::before {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3c8b5f;
+  content: "";
+}
+
+.driver-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 13px;
+}
+
+.driver-fields > label {
+  min-width: 0;
+}
+
+.driver-fields .form-privacy {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.signup-form.is-connected #signupNameField,
+.driver-fields.is-connected #signupSeatsField {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 600px) {
+  .driver-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-fields .form-privacy,
+  .signup-form.is-connected #signupNameField,
+  .driver-fields.is-connected #signupSeatsField {
+    grid-column: 1;
+  }
+}
