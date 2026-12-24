@@ -23,7 +23,7 @@ Le premier compte administrateur est créé au démarrage si `ADMIN_EMAIL` et `A
 
 ## Profils
 - **Membre** : consulte les trajets, réserve une place et peut la libérer tant que le trajet est ouvert.
-- **Conducteur** : après validation initiale de son inscription, publie et modifie ses trajets sans nouvelle validation, les ferme temporairement ou les annule avec un motif privé visible uniquement du conducteur et de l’administrateur ; accepte ou refuse les demandes reçues.
+- **Conducteur** : après validation initiale de son inscription, publie et modifie ses trajets sans nouvelle validation, les ferme temporairement ou les annule avec un motif privé visible uniquement du conducteur et de l’administrateur ; accepte ou refuse les demandes reçues et peut annuler une prise en charge pour remettre la demande à disposition des autres conducteurs.
 - **Administrateur** : toutes les fonctions conducteur, gestion des comptes et modération des inscriptions historiques.
 
 Les comptes créés depuis la page de connexion reçoivent le profil `member`. Une demande de conducteur devient un compte `driver` uniquement après validation par un administrateur : les visiteurs non connectés choisissent leur mot de passe lors de la demande, tandis que les utilisateurs connectés rattachent la demande à leur compte existant. Le mot de passe et l’adresse e-mail sont masqués dans le formulaire pour les utilisateurs connectés. Ne jamais permettre l’auto-attribution d’un rôle privilégié.
