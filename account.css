@@ -24,6 +24,7 @@
 .dashboard-item strong{font-family:Manrope,sans-serif}
 .dashboard-item button{transition:background .18s ease,border-color .18s ease,color .18s ease}
 .dashboard-item button:hover{border-color:var(--navy);background:#f1f5f8}
+.dashboard-item button:disabled{border-color:#d9e0e5;background:#f0f3f5;color:#526575;opacity:.8;cursor:not-allowed}
 .role-badge{border:1px solid #e6d3ad;background:#f8f0df;color:#684c1c}
 .status{display:inline-flex;align-items:center;gap:.35rem;border:1px solid #e8d8b8;border-radius:999px;background:#fbf5e9;padding:.3rem .65rem;color:#735820;font-size:.78rem;line-height:1.35}
 .status:before{width:7px;height:7px;border-radius:50%;background:currentColor;content:""}
