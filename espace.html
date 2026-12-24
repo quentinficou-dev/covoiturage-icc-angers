@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="account.css">
     <script src="espace.js" defer></script>
+    <script src="assignment-notifications.js" defer></script>
 </head>
 
 <body><a class="skip-link" href="#contenu">Aller au contenu principal</a>
@@ -31,6 +32,7 @@
                 <p>Retrouvez ici vos trajets et vos demandes de covoiturage.</p>
             </div><span id="roleBadge" class="role-badge"></span>
         </div>
+        <p id="dashboardMessage" class="account-message" role="status" aria-live="polite"></p>
         <section id="driverSection" class="dashboard-panel dashboard-panel-driver" hidden>
             <h2>Proposer un trajet</h2>
             <p class="muted">Après validation initiale de votre inscription par le comité, vous pouvez publier et modifier vos trajets directement, sans nouvelle validation.</p>
@@ -83,7 +85,7 @@
         </section>
         <section id="myPassengerRequestsPanel" class="dashboard-panel dashboard-panel-bookings">
             <h2>Mon inscription passager</h2>
-            <p class="muted">Consultez et gérez les demandes passager rattachées à votre compte.</p>
+            <p class="muted">Créer un compte passager ne dépose pas automatiquement une demande de trajet. Pour apparaître dans les demandes proposées aux conducteurs, envoyez aussi une demande depuis le <a href="/#inscription">formulaire passager de la page d’accueil</a>. Consultez et gérez ici les demandes rattachées à votre compte.</p>
             <div id="myPassengerRequests" class="dashboard-list" aria-live="polite"></div>
         </section>
         <section id="adminSection" class="dashboard-panel dashboard-panel-admin" hidden>
@@ -103,7 +105,6 @@
             <p class="muted">Les motifs d’annulation sont privés et visibles uniquement par l’administrateur et le conducteur concerné.</p>
             <div id="cancellationsList" class="dashboard-list"></div>
         </section>
-        <p id="dashboardMessage" class="account-message" role="status" aria-live="polite"></p>
     </main>
     <dialog id="cancelRideDialog" class="cancel-dialog">
         <form id="cancelRideForm">

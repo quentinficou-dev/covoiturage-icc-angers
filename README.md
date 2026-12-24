@@ -26,7 +26,7 @@ Le premier compte administrateur est créé au démarrage si `ADMIN_EMAIL` et `A
 - **Conducteur** : après validation initiale de son inscription, publie et modifie ses trajets sans nouvelle validation, les ferme temporairement ou les annule avec un motif privé visible uniquement du conducteur et de l’administrateur ; accepte ou refuse les demandes reçues et peut annuler une prise en charge pour remettre la demande à disposition des autres conducteurs.
 - **Administrateur** : toutes les fonctions conducteur, gestion des comptes et modération des inscriptions historiques.
 
-Les comptes créés depuis la page de connexion reçoivent le profil `member`. Une demande de conducteur devient un compte `driver` uniquement après validation par un administrateur : les visiteurs non connectés choisissent leur mot de passe lors de la demande, tandis que les utilisateurs connectés rattachent la demande à leur compte existant. Le mot de passe et l’adresse e-mail sont masqués dans le formulaire pour les utilisateurs connectés. Ne jamais permettre l’auto-attribution d’un rôle privilégié.
+Les comptes créés depuis la page de connexion reçoivent le profil `member`. Choisir le profil Passager crée le compte mais ne soumet pas de demande de trajet : le passager doit aussi envoyer le formulaire de demande sur la page d’accueil pour être proposé aux conducteurs. Une demande de conducteur devient un compte `driver` uniquement après validation par un administrateur : les visiteurs non connectés choisissent leur mot de passe lors de la demande, tandis que les utilisateurs connectés rattachent la demande à leur compte existant. Le mot de passe et l’adresse e-mail sont masqués dans le formulaire pour les utilisateurs connectés. Ne jamais permettre l’auto-attribution d’un rôle privilégié.
 
 ## Modèle de données
 - `users` : comptes et profils
@@ -46,6 +46,7 @@ Les comptes créés depuis la page de connexion reçoivent le profil `member`. U
 - Les demandes de place actives (en attente ou acceptées) occupent une place jusqu’à leur annulation par le passager ou l’annulation du trajet.
 - Les demandes d’inscription passager expirent après sept jours ; elles ne sont alors plus proposées aux conducteurs et ne consomment plus de place.
 - Les demandes de place en attente ou acceptées datant d’avant le lundi de la semaine en cours (heure de Paris) sont annulées au premier appel à l’API après ce changement de semaine. Les passagers doivent réserver à nouveau ; les trajets restent ouverts.
+- L’espace personnel vérifie périodiquement les changements de prise en charge et annonce les nouvelles prises en charge ou disponibilités aux passagers et conducteurs lorsque leur session est ouverte.
 
 Avant une mise en production : activer HTTPS, `NODE_ENV=production`, définir un mot de passe administrateur fort, organiser les sauvegardes chiffrées de SQLite, définir une durée de conservation/suppression des données et vérifier les obligations RGPD et d’assurance avec les responsables compétents. Ajouter une protection CSRF adaptée si l’API est exposée à d’autres origines ou si la politique de cookies évolue. L’application est destinée à être servie depuis une seule origine.
 

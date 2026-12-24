@@ -51,5 +51,5 @@ async function loadCancellations(){const {cancellations}=await api('/api/admin/c
 document.querySelectorAll('[data-reg-status]').forEach(b=>b.onclick=()=>{regStatus=b.dataset.regStatus;document.querySelectorAll('[data-reg-status]').forEach(filter=>filter.setAttribute('aria-pressed',String(filter===b)));loadRegistrations().catch(e=>$('#dashboardMessage').textContent=e.message)});
 $('#logoutButton').onclick=async()=>{await api('/api/auth/logout',{method:'POST',body:'{}'});location.href='/connexion.html'};
 load();
-window.setInterval(()=>{if(me&&document.visibilityState==='visible')loadPublic().catch(e=>$('#dashboardMessage').textContent=e.message);},15000);
+window.setInterval(()=>{if(me&&document.visibilityState==='visible')loadPublic().catch(e=>$('#dashboardMessage').textContent=e.message);},30000);
 document.addEventListener('visibilitychange',()=>{if(me&&document.visibilityState==='visible')loadPublic().catch(e=>$('#dashboardMessage').textContent=e.message);});
